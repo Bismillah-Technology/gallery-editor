@@ -1,16 +1,13 @@
-# photo_editor
+💎 PHASE 2: Advanced Editing Features
 
-A new Flutter project.
+Hum is phase me add karenge:
 
-## Getting Started
+✂️ Crop & Rotate
 
-This project is a starting point for a Flutter application.
+💡 Brightness & Contrast Control
 
-A few resources to get you started if this is your first Flutter project:
+🎚️ Filter Intensity Slider
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+🧩 Updated UI Toolbar
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+🔄 Undo / Redo basic feature

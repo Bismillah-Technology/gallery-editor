@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/utils/filters_list.dart';
 import '../viewmodels/editor_viewmodel.dart';
+import '../widgets/filter_button.dart';
 
 class EditorScreen extends StatelessWidget {
   const EditorScreen({super.key});
@@ -12,29 +14,58 @@ class EditorScreen extends StatelessWidget {
     final image = viewModel.selectedImage;
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Photo Editor")),
-      body: Center(
-        child: image == null
-            ? const Text("Select an image to start editing.")
-            : Column(
-          children: [
-            Expanded(child: Image.file(image)),
-            if (viewModel.isProcessing)
-              const CircularProgressIndicator(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                ElevatedButton(
-                  onPressed: () => viewModel.applyFilter('grayscale'),
-                  child: const Text("Grayscale"),
-                ),
-                ElevatedButton(
-                  onPressed: () => viewModel.applyFilter('invert'),
-                  child: const Text("Invert"),
-                ),
-              ],
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.grey.shade900,
+        title: const Text("Advanced Photo Editor"),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.save_alt_rounded),
+            onPressed: viewModel.isProcessing
+                ? null
+                : () async {
+              await viewModel.saveImage();
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text("Image saved successfully!")),
+              );
+            },
+          )
+        ],
+      ),
+      body: image == null
+          ? const Center(
+        child: Text("Select an image to start editing.",
+            style: TextStyle(color: Colors.white70)),
+      )
+          : Stack(
+        children: [
+          Positioned.fill(
+            child: Image.file(image, fit: BoxFit.contain),
+          ),
+          if (viewModel.isProcessing)
+            Container(
+              color: Colors.black45,
+              child: const Center(
+                child: CircularProgressIndicator(color: Colors.white),
+              ),
             ),
-          ],
+        ],
+      ),
+      bottomNavigationBar: Container(
+        height: 120,
+        color: Colors.grey.shade900,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          itemCount: filtersList.length,
+          itemBuilder: (context, index) {
+            final filter = filtersList[index];
+            return FilterButton(
+              label: filter['label']!,
+              onTap: () => viewModel.applyFilter(filter['name']!),
+              isLoading: viewModel.isProcessing,
+            );
+          },
         ),
       ),
     );
