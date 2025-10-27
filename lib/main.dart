@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:photo_editor/presentation/screens/CameraPreviewScreen.dart';
+import 'package:photo_editor/presentation/screens/splash_screen.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
-import 'presentation/screens/home_screen.dart';
 import 'presentation/viewmodels/editor_viewmodel.dart';
 
 void main() {
@@ -24,7 +24,7 @@ class PhotoEditorApp extends StatelessWidget {
     return MaterialApp(
       title: "Photo Editor",
       theme: AppTheme.lightTheme,
-      home: const CameraPreviewScreen(),
+      home: const SplashScreen(),
       debugShowCheckedModeBanner: false,
     );
   }
